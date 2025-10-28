@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Google Maps - Pathfinding Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">Mini Google Maps</h1>
+                <p class="header-subtitle">Interactive Pathfinding Visualizer</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h3>Algorithm Selection</h3>
+                    <div class="form-group-radio">
+                        <label>
+                            <input type="radio" name="algorithm" value="dijkstra" checked>
+                            Dijkstra (Shortest Path)
+                        </label>
+                        <label>
+                            <input type="radio" name="algorithm" value="dfs">
+                            DFS (A Path)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Route Settings</h3>
+                    <div class="form-group">
+                        <label for="startCity">Start City:</label>
+                        <select id="startCity" class="select-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="endCity">End City:</label>
+                        <select id="endCity" class="select-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="animationSpeed">Animation Speed:</label>
+                        <input type="range" id="animationSpeed" class="speed-slider" min="1" max="10" value="5">
+                        <div class="speed-labels">
+                            <span>Slow</span>
+                            <span>Fast</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Controls</h3>
+                    <div class="button-group">
+                        <button id="findPathBtn" class="btn btn-primary">Find Path</button>
+                        <button id="stepThroughBtn" class="btn btn-secondary">Step Through</button>
+                        <button id="resetBtn" class="btn btn-tertiary">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-area">
+                <div class="canvas-container">
+                    <canvas id="mapCanvas" width="800" height="600"></canvas>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                 <div class="panel-section">
+                    <h3>Algorithm Info</h3>
+                    <div id="algorithmInfo" class="info-box">
+                        <p><strong>Status:</strong> <span id="status">Ready</span></p>
+                        <p><strong>Current Node:</strong> <span id="currentNode">-</span></p>
+                        <p><strong>Step:</strong> <span id="currentStep">0</span></p>
+                    </div>
+                </div>
+
+                <div id="dijkstra-panel">
+                    <div class="panel-section">
+                        <h3>Distance Table</h3>
+                        <div id="distanceTable" class="distance-table"></div>
+                    </div>
+                    <div class="panel-section">
+                        <h3>Path Details</h3>
+                        <div id="pathDetails" class="path-details">
+                            <p id="pathDistance">Distance: -</p>
+                            <p id="pathRoute">Route: Select start and end cities</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Legend</h3>
+                    <div class="legend">
+                        <div class="legend-item"><div class="legend-color" style="background-color: #ff6b6b;"></div><span>Start/End</span></div>
+                        <div class="legend-item"><div class="legend-color" style="background-color: #ffd93d;"></div><span>Current</span></div>
+                        <div class="legend-item"><div class="legend-color" style="background-color: #6bcf7f;"></div><span>Visited</span></div>
+                        <div class="legend-item"><div class="legend-color" style="background-color: #8e44ad;"></div><span>In Stack/Queue</span></div>
+                        <div class="legend-item"><div class="legend-color" style="background-color: #4dabf7;"></div><span>Final Path</span></div>
+                        <div class="legend-item"><div class="legend-color" style="background-color: #adb5bd;"></div><span>Unvisited</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/algorithms/dijkstra.js"></script>
+    <script src="js/algorithms/dfs.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

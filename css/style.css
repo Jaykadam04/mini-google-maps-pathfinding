@@ -1,0 +1,155 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-title { font-size: 2.5rem; }
+.header-subtitle { font-size: 1.1rem; opacity: 0.9; }
+
+/* Main Content Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 300px 1fr 280px;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Control & Info Panels */
+.control-panel, .info-panel {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    height: fit-content;
+}
+
+.panel-section { margin-bottom: 2rem; }
+.panel-section:last-child { margin-bottom: 0; }
+.panel-section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+/* Form Controls */
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.select-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.select-control:focus { outline: none; border-color: #3498db; }
+
+/* NEW: Radio buttons for algorithm selection */
+.form-group-radio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.form-group-radio label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+.form-group-radio label:hover { background-color: #f8f9fa; }
+.form-group-radio input[type="radio"] { accent-color: #3498db; }
+
+
+/* Speed Slider */
+.speed-slider { width: 100%; }
+.speed-labels { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.85rem; }
+
+/* Buttons */
+.button-group { display: flex; flex-direction: column; gap: 0.75rem; }
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-primary { background: linear-gradient(45deg, #3498db, #2980b9); color: white; }
+.btn-secondary { background: linear-gradient(45deg, #2ecc71, #27ae60); color: white; }
+.btn-tertiary { background: linear-gradient(45deg, #e74c3c, #c0392b); color: white; }
+.btn:hover { transform: translateY(-2px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+/* Visualization Area */
+.visualization-area { display: flex; justify-content: center; }
+.canvas-container { background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); padding: 1rem; }
+#mapCanvas { border-radius: 8px; border: 2px solid #ecf0f1; cursor: crosshair; }
+
+/* Info Panel */
+.info-box, .path-details { background: #f8f9fa; border-radius: 8px; padding: 1rem; }
+.info-box p, .path-details p { margin-bottom: 0.5rem; }
+.info-box strong { color: #2c3e50; }
+
+#dijkstra-panel.hidden { display: none; } /* NEW: Class to hide panel */
+
+/* Distance Table */
+.distance-table { max-height: 250px; overflow-y: auto; border: 1px solid #ecf0f1; border-radius: 8px; }
+.distance-row { display: flex; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid #ecf0f1; }
+.distance-row:last-child { border-bottom: none; }
+.distance-row.current { background-color: #fff3cd; }
+.distance-row.visited { background-color: #d4edda; }
+
+/* Legend */
+.legend { display: flex; flex-direction: column; gap: 0.75rem; }
+.legend-item { display: flex; align-items: center; gap: 0.75rem; }
+.legend-color { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ecf0f1; }
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-content { grid-template-columns: 250px 1fr 250px; }
+    #mapCanvas { width: 700px; height: 525px; }
+}
+@media (max-width: 968px) {
+    .main-content { grid-template-columns: 1fr; }
+    .control-panel, .info-panel { order: 2; }
+    .visualization-area { order: 1; }
+    #mapCanvas { width: 100%; max-width: 600px; height: auto; aspect-ratio: 4/3; }
+}

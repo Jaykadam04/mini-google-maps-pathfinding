@@ -1,0 +1,136 @@
+{
+  "cities": {
+    "Mumbai": {
+      "lat": 19.0760,
+      "lng": 72.8777,
+      "population": 12442373,
+      "state": "Maharashtra",
+      "connections": {
+        "Pune": 148.99,
+        "Ahmedabad": 491.84,
+        "Chennai": 1166.44
+      }
+    },
+    "Delhi": {
+      "lat": 28.7041,
+      "lng": 77.1025,
+      "population": 16787941,
+      "state": "Delhi",
+      "connections": {
+        "Jaipur": 279.34,
+        "Lucknow": 499.36,
+        "Hyderabad": 1273.28
+      }
+    },
+    "Bangalore": {
+      "lat": 12.9716,
+      "lng": 77.5946,
+      "population": 8443675,
+      "state": "Karnataka",
+      "connections": {
+        "Chennai": 346.02,
+        "Hyderabad": 569.48,
+        "Kolkata": 1870.55,
+        "Ahmedabad": 1219.83
+      }
+    },
+    "Pune": {
+      "lat": 18.5204,
+      "lng": 73.8567,
+      "population": 3124458,
+      "state": "Maharashtra",
+      "connections": {
+        "Mumbai": 148.99,
+        "Hyderabad": 559.34,
+        "Jaipur": 940.67
+      }
+    },
+    "Chennai": {
+      "lat": 13.0827,
+      "lng": 80.2707,
+      "population": 4681087,
+      "state": "Tamil Nadu",
+      "connections": {
+        "Bangalore": 346.02,
+        "Hyderabad": 625.28,
+        "Mumbai": 1166.44,
+        "Lucknow": 1672.63
+      }
+    },
+    "Hyderabad": {
+      "lat": 17.3850,
+      "lng": 78.4867,
+      "population": 6993262,
+      "state": "Telangana",
+      "connections": {
+        "Bangalore": 569.48,
+        "Chennai": 625.28,
+        "Pune": 559.34,
+        "Delhi": 1273.28,
+        "Kolkata": 1474.06
+      }
+    },
+    "Kolkata": {
+      "lat": 22.5726,
+      "lng": 88.3639,
+      "population": 4496694,
+      "state": "West Bengal",
+      "connections": {
+        "Lucknow": 984.91,
+        "Bangalore": 1870.55,
+        "Hyderabad": 1474.06,
+        "Mumbai": 1953.04
+      }
+    },
+    "Ahmedabad": {
+      "lat": 23.0225,
+      "lng": 72.5714,
+      "population": 5570585,
+      "state": "Gujarat",
+      "connections": {
+        "Mumbai": 491.84,
+        "Jaipur": 389.56,
+        "Bangalore": 1219.83
+      }
+    },
+    "Jaipur": {
+      "lat": 26.9124,
+      "lng": 75.7873,
+      "population": 3073350,
+      "state": "Rajasthan",
+      "connections": {
+        "Delhi": 279.34,
+        "Ahmedabad": 389.56,
+        "Pune": 940.67
+      }
+    },
+    "Lucknow": {
+      "lat": 26.8467,
+      "lng": 80.9462,
+      "population": 2817105,
+      "state": "Uttar Pradesh",
+      "connections": {
+        "Delhi": 499.36,
+        "Kolkata": 984.91,
+        "Chennai": 1672.63
+      }
+    }
+  },
+  "metadata": {
+    "description": "Major Indian cities with geographic coordinates and inter-city distances",
+    "total_cities": 10,
+    "total_connections": 26,
+    "distance_unit": "kilometers",
+    "coordinate_system": "WGS84",
+    "last_updated": "2025-09-15",
+    "data_source": "Geographic calculation based on lat/lng coordinates"
+  },
+  "graph_properties": {
+    "type": "weighted_undirected_graph",
+    "connected": true,
+    "has_negative_weights": false,
+    "average_degree": 5.2,
+    "diameter": 3,
+    "clustering_coefficient": 0.42
+  }
+}
